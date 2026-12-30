@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>0xKrypton8IGHT — Lucky Draw Wheel</title>
+<meta name="description" content="Web3 lucky draw wheel spin with weighted entries, event branding and fireworks.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ── ambient background ─────────────────────────────────────────── -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb--a"></div>
+  <div class="bg-orb bg-orb--b"></div>
+  <div class="bg-scan"></div>
+</div>
+
+<!-- ── top bar ────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="brand">
+    <img id="brandMark" class="brand__mark" alt="" width="44" height="44">
+    <img id="brandWord" class="brand__word" alt="0xKrypton8IGHT" height="30">
+  </div>
+  <div class="topbar__actions">
+    <span class="chip chip--live"><i class="dot"></i> LOCAL&nbsp;MODE</span>
+    <button class="icon-btn icon-btn--music" id="btnMusic" type="button" title="Background music (M)" aria-label="Toggle background music" aria-pressed="true">
+      <svg class="ic-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+    </button>
+    <button class="icon-btn" id="btnFullscreen" type="button" title="Presentation mode (F)" aria-label="Toggle fullscreen">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+    <button class="icon-btn" id="btnJumpSetup" type="button" title="Jump to setup" aria-label="Jump to setup">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.63.71 1.09 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── stage ────────────────────────────────────────────────────── -->
+  <section class="stage" id="stage">
+    <div class="stage__head">
+      <span class="kicker"><i class="kicker__bar"></i>ON-CHAIN LUCKY DRAW</span>
+      <h1 class="event-title" id="eventTitle">Lucky Draw</h1>
+      <p class="event-info" id="eventInfo"></p>
+    </div>
+
+    <div class="wheel-area">
+      <div class="wheel-shell" id="wheelShell">
+        <div class="wheel-halo" aria-hidden="true"></div>
+        <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
+          <svg viewBox="0 0 44 56" width="44" height="56">
+            <defs>
+              <linearGradient id="ptr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#22c55e"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 54 L4 14 A20 20 0 0 1 40 14 Z" fill="url(#ptr)" stroke="#052e16" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="22" cy="16" r="5" fill="#04150a"/>
+          </svg>
+        </div>
+
+        <canvas id="wheel" class="wheel-canvas" role="img" aria-label="Prize wheel"></canvas>
+
+        <button class="hub" id="hub" type="button" aria-label="Spin the wheel">
+          <span class="hub__ring" aria-hidden="true"></span>
+          <img id="hubMark" class="hub__logo" alt="" width="70" height="70">
+          <span class="hub__label">SPIN</span>
+        </button>
+
+        <div class="wheel-empty" id="wheelEmpty" hidden>
+          <p>No active entries</p>
+          <span>Add prizes in the setup panel below</span>
+        </div>
+      </div>
+
+      <div class="stage__controls">
+        <button class="btn btn--primary btn--xl" id="btnSpin" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/><path d="M21 3v6h-6"/></svg>
+          <span id="spinLabel">SPIN THE WHEEL</span>
+        </button>
+        <div class="stage__stats">
+          <div class="stat"><b id="statEntries">0</b><span>entries</span></div>
+          <div class="stat"><b id="statDraws">0</b><span>draws</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="board" id="board" hidden>
+      <header class="board__head">
+        <h2>🏆 Leaderboard</h2>
+        <span id="boardCount">0 winners</span>
+      </header>
+      <ol class="board__list" id="boardList"></ol>
+    </section>
+  </section>
+
+  <!-- ── setup / settings (below the wheel) ───────────────────────── -->
+  <section class="setup" id="setup">
+    <div class="setup__head">
+      <h2><span class="hash">#</span> Draw Setup</h2>
+      <button class="btn btn--ghost btn--sm" id="btnTogglePanel" type="button" aria-expanded="true">Hide panel</button>
+    </div>
+
+    <div class="panels" id="panels">
+
+      <!-- Event details -->
+      <article class="card card--wide">
+        <header class="card__head">
+          <h3>Event Details</h3>
+          <span class="card__hint">Shown above the wheel</span>
+        </header>
+        <div class="card__body">
+          <label class="field">
+            <span class="field__label">Draw title</span>
+            <input type="text" id="inpTitle" class="input" maxlength="80" placeholder="e.g. Token2049 Grand Prize Draw" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field__label">Event information <em>(free text)</em></span>
+            <textarea id="inpInfo" class="input input--area" rows="3" maxlength="500" placeholder="e.g. Round 1 · Sponsored by 0xKrypton8IGHT · Winners claim at the main booth"></textarea>
+          </label>
+        </div>
+      </article>
+
+      <!-- Entries -->
+      <article class="card card--wide">
+        <header class="card__head">
+          <h3>Entries &amp; Weights</h3>
+          <span class="card__hint"><b id="hintChance">Weight sets the odds — every slice is drawn the same size</b></span>
+        </header>
+        <div class="card__body">
+          <form class="add-row" id="formAdd" autocomplete="off">
+            <input type="text" id="inpNewName" class="input" placeholder="Prize / participant name" maxlength="60" required>
+            <input type="number" id="inpNewWeight" class="input input--num" value="1" min="0" step="0.1" title="Weight" aria-label="Weight">
+            <button class="btn btn--primary" type="submit">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Add
+            </button>
+          </form>
+
+          <div class="table-head">
+            <span class="th th--drag"></span>
+            <span class="th th--name">Item</span>
+            <span class="th th--w">Weight</span>
+            <span class="th th--c">Chance</span>
+            <span class="th th--a">On</span>
+            <span class="th th--x"></span>
+          </div>
+          <ul class="items" id="itemList"></ul>
+          <p class="empty-note" id="emptyNote" hidden>Nothing here yet — add your first entry above, or use bulk import.</p>
+
+          <div class="row-actions">
+            <button class="btn btn--ghost btn--sm" id="btnShuffle" type="button">Shuffle order</button>
+            <button class="btn btn--ghost btn--sm" id="btnEqual" type="button">Equalise weights</button>
+            <button class="btn btn--ghost btn--sm" id="btnEnableAll" type="button">Enable all</button>
+            <button class="btn btn--ghost btn--sm btn--danger" id="btnClearItems" type="button">Clear all</button>
+          </div>
+
+          <details class="bulk">
+            <summary>Bulk import <span>— one entry per line</span></summary>
+            <textarea id="inpBulk" class="input input--area mono" rows="5" placeholder="iPhone 17 Pro, 1&#10;500 USDT, 5&#10;Hoodie, 12&#10;Sticker pack"></textarea>
+            <div class="bulk__actions">
+              <label class="check"><input type="checkbox" id="chkBulkReplace"><span>Replace existing list</span></label>
+              <button class="btn btn--primary btn--sm" id="btnBulkImport" type="button">Import</button>
+            </div>
+            <p class="hint">Format: <code>Name, weight</code> — weight optional (defaults to 1).</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- Wheel colours -->
+      <article class="card">
+        <header class="card__head">
+          <h3>Wheel Colours</h3>
+          <span class="card__hint" id="colorHint">2 colours</span>
+        </header>
+        <div class="card__body">
+          <div class="seg" id="colorMode" role="group" aria-label="Number of wheel colours">
+            <button class="seg__btn" type="button" data-mode="1">1</button>
+            <button class="seg__btn" type="button" data-mode="2">2</button>
+            <button class="seg__btn" type="button" data-mode="3">3</button>
+            <button class="seg__btn seg__btn--wide" type="button" data-mode="rainbow">🌈 Rainbow</button>
+          </div>
+
+          <div class="swatches" id="swatches">
+            <label class="sw" id="sw1"><input type="color" id="col1" value="#21ca50"><span>Colour 1</span></label>
+            <label class="sw" id="sw2"><input type="color" id="col2" value="#14431f"><span>Colour 2</span></label>
+            <label class="sw" id="sw3"><input type="color" id="col3" value="#17853a"><span>Colour 3</span></label>
+          </div>
+
+          <p class="hint" id="colorNote">Slices cycle through your colours in order. Label colour is picked automatically for contrast.</p>
+          <div class="row-actions">
+            <button class="btn btn--ghost btn--sm" id="btnColorReset" type="button">Reset to brand colours</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Draw options -->
+      <article class="card">
+        <header class="card__head">
+          <h3>Draw Options</h3>
+        </header>
+        <div class="card__body">
+          <label class="field">
+            <span class="field__label">Spin duration <b id="valDuration">6.0s</b></span>
+            <input type="range" id="inpDuration" class="range" min="2" max="15" step="0.5" value="6">
+          </label>
+          <label class="field">
+            <span class="field__label">Spin intensity <b id="valTurns">6 turns</b></span>
+            <input type="range" id="inpTurns" class="range" min="2" max="14" step="1" value="6">
+          </label>
+          <div class="switches">
+            <label class="switch"><input type="checkbox" id="chkRemove"><span class="switch__ui"></span><span class="switch__txt">Remove winner after draw</span></label>
+            <label class="switch"><input type="checkbox" id="chkMusic" checked><span class="switch__ui"></span><span class="switch__txt">Background music</span></label>
+            <label class="switch"><input type="checkbox" id="chkSound" checked><span class="switch__ui"></span><span class="switch__txt">Sound effects</span></label>
+            <label class="switch"><input type="checkbox" id="chkFx" checked><span class="switch__ui"></span><span class="switch__txt">Fireworks on win</span></label>
+            <label class="switch"><input type="checkbox" id="chkLabels" checked><span class="switch__ui"></span><span class="switch__txt">Show labels on wheel</span></label>
+          </div>
+        </div>
+      </article>
+
+      <!-- History -->
+      <article class="card">
+        <header class="card__head">
+          <h3>Winners Log</h3>
+          <span class="card__hint" id="histCount">0 draws</span>
+        </header>
+        <div class="card__body">
+          <p class="hint">Winners are listed on the leaderboard under the wheel, in the order they were drawn — first place at the top.</p>
+          <div class="row-actions">
+            <button class="btn btn--ghost btn--sm" id="btnExportCsv" type="button">Export CSV</button>
+            <button class="btn btn--ghost btn--sm btn--danger" id="btnClearHist" type="button">Clear log</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Data -->
+      <article class="card">
+        <header class="card__head">
+          <h3>Data</h3>
+          <span class="card__hint">Saved in this browser</span>
+        </header>
+        <div class="card__body">
+          <p class="hint">Everything runs locally — no server, no network calls. Back up or move your setup with a JSON file.</p>
+          <div class="row-actions">
+            <button class="btn btn--ghost btn--sm" id="btnExportJson" type="button">Export setup</button>
+            <button class="btn btn--ghost btn--sm" id="btnImportJson" type="button">Import setup</button>
+            <button class="btn btn--ghost btn--sm btn--danger" id="btnReset" type="button">Reset everything</button>
+          </div>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+          <p class="hint hint--muted">Shortcuts: <kbd>Space</kbd> spin · <kbd>F</kbd> presentation · <kbd>Esc</kbd> close</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img id="footMark" class="foot__mark" alt="" width="22" height="22">
+    <span>0xKrypton<b>8IGHT</b> · Lucky Draw Engine · local build</span>
+  </footer>
+</main>
+
+<!-- ── winner overlay ─────────────────────────────────────────────── -->
+<div class="overlay" id="overlay" hidden>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="winner" role="dialog" aria-modal="true" aria-labelledby="winnerName">
+    <div class="winner__glow" aria-hidden="true"></div>
+    <span class="winner__tag">🏆 WINNER</span>
+    <p class="winner__event" id="winnerEvent"></p>
+    <h2 class="winner__name" id="winnerName">—</h2>
+    <p class="winner__meta" id="winnerMeta"></p>
+    <div class="winner__actions">
+      <button class="btn btn--primary" id="btnAgain" type="button">Spin again</button>
+      <button class="btn btn--ghost" id="btnRemoveWinner" type="button">Remove &amp; close</button>
+      <button class="btn btn--ghost" id="btnCloseWinner" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<script src="js/fireworks.js"></script>
+<script src="js/wheel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

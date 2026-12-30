@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120" width="620" height="120" role="img" aria-label="0xKrypton8IGHT">
+  <defs>
+    <linearGradient id="k8-wm-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4dea77"/>
+      <stop offset="0.6" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#12a746"/>
+    </linearGradient>
+    <filter id="k8-wm-glow" x="-30%" y="-60%" width="160%" height="240%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#k8-wm-glow)">
+    <text x="310" y="63" text-anchor="middle" dominant-baseline="central"
+          font-family="'Arial Black','Helvetica Neue',Impact,Haettenschweiler,sans-serif"
+          font-weight="900" font-size="82" letter-spacing="-1"
+          textLength="580" lengthAdjust="spacingAndGlyphs"
+          transform="translate(6,0) skewX(-9)">
+      <tspan fill="#ffffff">0xKrypton</tspan><tspan fill="url(#k8-wm-green)">8IGHT</tspan>
+    </text>
+  </g>
+</svg>
